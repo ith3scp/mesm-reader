@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.wasm -text
+*.pdn -text
+*.woff2 -text
+*.png -text
+*.data -text
+*.gz -text
+*.zip -text
+vendor/espeak-ng/espeak-ng.js -text

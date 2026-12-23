@@ -1,0 +1,16 @@
+{
+  "name": "mesm-reader",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Offline selection-to-speech browser extension with synchronized word highlighting.",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node tests/release.mjs",
+    "test:e2e": "node tests/browser.mjs",
+    "build:timing": "node scripts/expose-durations.mjs",
+    "package": "python scripts/package.py"
+  },
+  "devDependencies": {"playwright": "1.66.0", "wabt": "1.0.39"}
+}

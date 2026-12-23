@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.cache/
+.env
+.env.*
+*.log
+*.wav
+__pycache__/
+.DS_Store
+Thumbs.db

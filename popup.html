@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mesm Reader</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13 0 4 4m0-4-4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 5V2m-3 0h6m-3 11 3-4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M4 4v5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16M12 5v15M8 20h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </defs></svg>
+  <header>
+    <div class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><h1>mesm <span>Reader</span></h1><p>A voice for your words.</p></div>
+    <span class="offline"><span></span>Offline</span>
+  </header>
+  <main>
+    <p class="hint">Select text, right-click, and choose<br><strong>Read selection with mesm</strong><svg class="icon hint-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></p>
+    <div class="voice-field">
+      <span class="voice-avatar" id="voice-avatar" aria-hidden="true">H</span>
+      <div class="voice-picker"><label for="voice">VOICE <span id="voice-meta">American English</span></label><select id="voice" title="Voice applies to the next reading" aria-label="Reading voice"></select></div>
+      <svg class="icon voice-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </div>
+    <section class="controls" aria-label="Playback settings">
+      <div class="control-row">
+        <div class="control-heading"><label for="speed"><svg class="icon" aria-hidden="true"><use href="#i-speed"/></svg>Reading speed</label><button id="reset-speed" class="icon-button reset" type="button" title="Reset speed to 1×" aria-label="Reset reading speed to 1×"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button><output id="rate" for="speed">1.00×</output></div>
+        <input id="speed" type="range" min="0.7" max="1.5" step="0.05" value="1" aria-describedby="speed-note">
+        <div class="scale speed-scale" aria-hidden="true"><div class="ticks" id="speed-ticks"></div><span class="scale-start">0.7×</span><span class="scale-normal">1×</span><span class="scale-end">1.5×</span></div>
+        <span id="speed-note" class="sr-only">Speed applies to the next reading. Use arrow keys for fine adjustment.</span>
+      </div>
+      <div class="control-divider"></div>
+      <div class="control-row">
+        <div class="control-heading"><label for="volume"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Volume</label><button id="mute" class="icon-button mute" type="button" title="Mute" aria-label="Mute" aria-pressed="false"><svg class="icon" aria-hidden="true"><use id="mute-icon" href="#i-sound"/></svg></button><output id="volume-value" for="volume">100%</output></div>
+        <input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume">
+        <div class="scale volume-scale" aria-hidden="true"><div class="ticks" id="volume-ticks"></div><span class="scale-start">0%</span><span class="scale-middle">50%</span><span class="scale-end">100%</span></div>
+      </div>
+    </section>
+    <div id="status" class="playback" data-state="idle">
+      <div class="playback-indicator" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="playback-copy"><span id="status-title" role="status" aria-live="polite">Ready to read</span><p id="status-message">Your next reading starts here.</p></div>
+      <button id="stop" class="stop" type="button" title="Stop reading (Alt+Shift+X)" aria-label="Stop reading" disabled><span aria-hidden="true"></span>Stop</button>
+    </div>
+    <details id="paste-panel"><summary><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>Or paste your own text<svg class="icon disclosure" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="paste-content"><label class="sr-only" for="text">English text to read</label><textarea id="text" rows="4" placeholder="Something you'd like to hear…" maxlength="50000" spellcheck="false" aria-describedby="text-note"></textarea>
+      <div class="text-meta"><span id="text-note">English text</span><span id="text-count">0 / 50,000</span></div><p id="text-error" role="alert" hidden></p>
+      <button id="read" class="primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Read text<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    </details>
+  </main>
+  <footer><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>On your device. Just for your ears.<span id="version">v1.4</span></footer>
+  <script type="module" src="popup.js"></script>
+</body></html>
